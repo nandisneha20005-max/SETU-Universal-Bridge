@@ -1,0 +1,58 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="theme-color" content="#0f766e">
+    <title>SETU — Offline Emergency Guidance</title>
+    <style>
+      :root { color-scheme: light; font-family: system-ui, sans-serif; background: #f8fafc; color: #172033; }
+      body { margin: 0; min-height: 100vh; display: grid; place-items: center; padding: 1rem; box-sizing: border-box; }
+      main { box-sizing: border-box; width: min(100%, 42rem); padding: clamp(1.25rem, 5vw, 2rem); background: white; border: 2px solid #fda4af; border-radius: 1.25rem; box-shadow: 0 10px 30px #17203318; }
+      h1 { margin-top: 0; color: #9f1239; font-size: clamp(1.5rem, 5vw, 2rem); }
+      p { line-height: 1.6; }
+      .notice { padding: .8rem 1rem; border-left: 4px solid #be123c; background: #fff1f2; font-weight: 650; }
+      section[hidden] { display: none; }
+      footer { margin-top: 1.5rem; border-top: 1px solid #e2e8f0; padding-top: 1rem; font-size: .9rem; color: #475569; }
+    </style>
+  </head>
+  <body>
+    <main>
+      <section lang="en" data-language="en">
+        <h1>SETU Emergency — Offline</h1>
+        <p class="notice">If someone is in immediate danger, contact your local emergency service now. Do not wait for SETU.</p>
+        <p>This is a static offline fallback, not live AI analysis. Gemini and other live services are unavailable offline.</p>
+        <p>SETU cannot place a call. Whether a phone call can be completed depends on your phone service and network.</p>
+        <p>If the Emergency page was cached earlier, its sample guidance may be available. Those samples are fictional and are not verified emergency instructions.</p>
+      </section>
+      <section lang="bn" data-language="bn" hidden>
+        <h1>SETU জরুরি সহায়তা — অফলাইন</h1>
+        <p class="notice">কেউ তাৎক্ষণিক বিপদে থাকলে এখনই স্থানীয় জরুরি সেবায় যোগাযোগ করুন। SETU-এর জন্য অপেক্ষা করবেন না।</p>
+        <p>এটি স্থির অফলাইন বিকল্প, লাইভ AI বিশ্লেষণ নয়। অফলাইনে Gemini ও অন্যান্য লাইভ সেবা পাওয়া যায় না।</p>
+        <p>SETU কল করতে পারে না। ফোন কল করা যাবে কি না তা আপনার ফোন-সেবা ও নেটওয়ার্কের ওপর নির্ভর করে।</p>
+        <p>জরুরি পৃষ্ঠাটি আগে ক্যাশ করা থাকলে তার নমুনা নির্দেশনা পাওয়া যেতে পারে। নমুনাগুলো কাল্পনিক, যাচাইকৃত জরুরি নির্দেশনা নয়।</p>
+      </section>
+      <section lang="hi" data-language="hi" hidden>
+        <h1>SETU आपातकालीन सहायता — ऑफलाइन</h1>
+        <p class="notice">यदि कोई तत्काल खतरे में है, तो अभी अपनी स्थानीय आपातकालीन सेवा से संपर्क करें। SETU की प्रतीक्षा न करें।</p>
+        <p>यह स्थिर ऑफलाइन विकल्प है, लाइव AI विश्लेषण नहीं। ऑफलाइन Gemini और अन्य लाइव सेवाएँ उपलब्ध नहीं हैं।</p>
+        <p>SETU कॉल नहीं कर सकता। फ़ोन कॉल हो पाएगी या नहीं, यह आपकी फ़ोन सेवा और नेटवर्क पर निर्भर करता है।</p>
+        <p>यदि आपातकालीन पृष्ठ पहले कैश किया गया था, तो उसके नमूना निर्देश उपलब्ध हो सकते हैं। वे काल्पनिक हैं, सत्यापित आपातकालीन निर्देश नहीं।</p>
+      </section>
+      <footer>SETU — Universal Bridge</footer>
+    </main>
+    <script>
+      let language = "en";
+      try {
+        const savedLanguage = window.localStorage.getItem("setu-language");
+        if (savedLanguage === "bn" || savedLanguage === "hi") language = savedLanguage;
+      } catch {
+        language = "en";
+      }
+      document.documentElement.lang = language;
+      document.querySelectorAll("[data-language]").forEach((section) => {
+        section.hidden = section.getAttribute("data-language") !== language;
+      });
+    </script>
+  </body>
+</html>

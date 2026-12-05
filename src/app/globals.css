@@ -1,0 +1,149 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  html {
+    scroll-behavior: smooth;
+  }
+
+  body {
+    background-color: #FAFAFF;
+    color: #1E1B4B;
+    font-feature-settings: "cv02", "cv03", "cv04", "cv11";
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+  }
+}
+
+@layer utilities {
+  /* Glass morphism */
+  .glass {
+    background: rgba(255, 255, 255, 0.85);
+    backdrop-filter: blur(16px);
+    -webkit-backdrop-filter: blur(16px);
+    border: 1px solid rgba(255, 255, 255, 0.5);
+  }
+
+  .glass-dark {
+    background: rgba(255, 255, 255, 0.08);
+    backdrop-filter: blur(16px);
+    -webkit-backdrop-filter: blur(16px);
+    border: 1px solid rgba(255, 255, 255, 0.15);
+  }
+
+  .glass-colored {
+    background: rgba(255, 255, 255, 0.15);
+    backdrop-filter: blur(20px);
+    -webkit-backdrop-filter: blur(20px);
+    border: 1px solid rgba(255, 255, 255, 0.25);
+  }
+
+  /* Vibrant gradient backgrounds */
+  .bg-setu-hero {
+    background: linear-gradient(135deg, #667eea 0%, #764ba2 35%, #c471ed 65%, #f64f59 100%);
+  }
+
+  .bg-medical-gradient {
+    background: linear-gradient(135deg, #1e40af 0%, #2563eb 40%, #06b6d4 100%);
+  }
+
+  .bg-emergency-gradient {
+    background: linear-gradient(135deg, #be123c 0%, #f43f5e 40%, #f97316 100%);
+  }
+
+  .bg-daily-gradient {
+    background: linear-gradient(135deg, #065f46 0%, #10b981 40%, #14b8a6 100%);
+  }
+
+  /* Glowing accents */
+  .glow-violet {
+    box-shadow: 0 0 60px rgba(139, 92, 246, 0.5), 0 0 120px rgba(139, 92, 246, 0.2);
+  }
+
+  .glow-blue {
+    box-shadow: 0 0 60px rgba(59, 130, 246, 0.5), 0 0 120px rgba(59, 130, 246, 0.2);
+  }
+
+  .glow-coral {
+    box-shadow: 0 0 60px rgba(244, 63, 94, 0.5), 0 0 120px rgba(244, 63, 94, 0.2);
+  }
+
+  .glow-teal {
+    box-shadow: 0 0 60px rgba(20, 184, 166, 0.5), 0 0 120px rgba(20, 184, 166, 0.2);
+  }
+
+  /* Ambient background blobs */
+  .bg-blob-violet {
+    background: radial-gradient(circle, rgba(139, 92, 246, 0.15) 0%, transparent 70%);
+  }
+  .bg-blob-blue {
+    background: radial-gradient(circle, rgba(59, 130, 246, 0.15) 0%, transparent 70%);
+  }
+  .bg-blob-coral {
+    background: radial-gradient(circle, rgba(244, 63, 94, 0.15) 0%, transparent 70%);
+  }
+  .bg-blob-teal {
+    background: radial-gradient(circle, rgba(20, 184, 166, 0.15) 0%, transparent 70%);
+  }
+
+  /* Page ambient backdrop */
+  .page-backdrop {
+    background-image:
+      radial-gradient(circle at 10% 20%, rgba(139, 92, 246, 0.07) 0%, transparent 40%),
+      radial-gradient(circle at 90% 10%, rgba(59, 130, 246, 0.07) 0%, transparent 40%),
+      radial-gradient(circle at 50% 90%, rgba(20, 184, 166, 0.05) 0%, transparent 40%);
+  }
+
+  /* Card styles */
+  .card-vibrant {
+    background: white;
+    border-radius: 1.5rem;
+    box-shadow: 0 4px 20px rgba(0, 0, 0, 0.07), 0 1px 3px rgba(0, 0, 0, 0.05);
+    border: 1px solid rgba(255, 255, 255, 0.8);
+    transition: box-shadow 0.2s ease, transform 0.2s ease;
+  }
+  .card-vibrant:hover {
+    box-shadow: 0 12px 40px rgba(0, 0, 0, 0.1), 0 4px 12px rgba(0, 0, 0, 0.07);
+    transform: translateY(-2px);
+  }
+
+  /* Gradient text */
+  .text-gradient-violet {
+    background: linear-gradient(135deg, #7C3AED, #3B82F6);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    background-clip: text;
+  }
+  .text-gradient-hero {
+    background: linear-gradient(135deg, #667eea 0%, #764ba2 50%, #f64f59 100%);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    background-clip: text;
+  }
+  .text-gradient-blue {
+    background: linear-gradient(135deg, #2563EB, #06B6D4);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    background-clip: text;
+  }
+  .text-gradient-coral {
+    background: linear-gradient(135deg, #F43F5E, #F97316);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    background-clip: text;
+  }
+  .text-gradient-teal {
+    background: linear-gradient(135deg, #10B981, #14B8A6);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    background-clip: text;
+  }
+}
+
+/* Legacy compat class */
+.setu-grid-backdrop {
+  background-image:
+    radial-gradient(circle at 12% 10%, rgba(139, 92, 246, 0.06), transparent 36%),
+    radial-gradient(circle at 88% 8%, rgba(59, 130, 246, 0.06), transparent 38%);
+}
