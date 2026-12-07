@@ -17,15 +17,18 @@ const STYLE_MAP: Record<
   }
 > = {
   clear: {
-    wrapper: "bg-emerald-50 text-emerald-800 border-emerald-200",
+    wrapper:
+      "border-emerald-300/80 bg-gradient-to-r from-emerald-50 to-teal-50 text-emerald-800 shadow-sm",
     Icon: CheckCircle2,
   },
   needs_verification: {
-    wrapper: "bg-amber-50 text-amber-900 border-amber-300",
+    wrapper:
+      "border-amber-300/90 bg-gradient-to-r from-amber-50 to-orange-50 text-amber-900 shadow-sm",
     Icon: AlertTriangle,
   },
   uncertain: {
-    wrapper: "bg-rose-50 text-rose-900 border-rose-300",
+    wrapper:
+      "border-rose-300/90 bg-gradient-to-r from-rose-50 to-pink-50 text-rose-900 shadow-sm",
     Icon: HelpCircle,
   },
 };
@@ -46,15 +49,15 @@ export function UncertaintyBadge({
         : t.confidence.uncertainDesc;
 
   return (
-    <div className="inline-flex flex-col gap-1">
+    <div className="inline-flex flex-col gap-1.5">
       <span
-        className={`inline-flex w-fit items-center gap-1.5 rounded-full border px-2.5 py-1 text-xs font-semibold ${wrapper}`}
+        className={`inline-flex w-fit items-center gap-1.5 rounded-full border px-3 py-1 text-xs font-bold ${wrapper}`}
       >
         <Icon className="h-3.5 w-3.5 shrink-0" aria-hidden="true" />
         <span>{label}</span>
       </span>
       {showDescription ? (
-        <span className="text-xs text-ink-subtle">{desc}</span>
+        <span className="text-xs leading-relaxed text-slate-600">{desc}</span>
       ) : null}
     </div>
   );

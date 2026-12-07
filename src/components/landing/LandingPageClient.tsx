@@ -200,11 +200,11 @@ export function LandingPageClient() {
         </div>
 
         <div className="relative mx-auto max-w-7xl px-4 sm:px-6">
-          <div className="grid items-center gap-10 lg:grid-cols-12">
+          <div className="grid items-center gap-8 lg:grid-cols-12">
             {/* Left: Expressive Headline + Subtitle + Two Buttons */}
-            <div className="space-y-6 lg:col-span-6">
+            <div className="space-y-5 lg:col-span-5">
               {language === "en" ? (
-                <h1 className="text-4xl font-extrabold leading-[1.1] tracking-tight text-slate-900 sm:text-5xl lg:text-[3.4rem]">
+                <h1 className="text-4xl font-extrabold leading-[1.08] tracking-tight text-slate-900 sm:text-5xl">
                   Turning Human Intent
                   <br />
                   into{" "}
@@ -250,8 +250,8 @@ export function LandingPageClient() {
             </div>
 
             {/* Right: Messy Input (Handwritten Slip + Bengali Phone) -> Arrow -> Actionable Guidance */}
-            <div className="relative lg:col-span-6">
-              <div className="relative mx-auto flex max-w-xl flex-col items-center gap-4 sm:flex-row sm:items-center sm:justify-between">
+            <div className="relative lg:col-span-7">
+              <div className="relative mx-auto flex max-w-2xl flex-col items-center gap-3 rounded-3xl border border-white/80 bg-white/40 p-4 shadow-glass backdrop-blur-md sm:flex-row sm:items-center sm:justify-between sm:p-5">
                 {/* Left cluster: Messy Input badge + Handwritten prescription + Smartphone */}
                 <div className="relative flex items-center gap-2.5">
                   <span className="absolute -top-8 left-1/2 -translate-x-1/2 whitespace-nowrap rounded-full border border-amber-200 bg-amber-50/95 px-3 py-1 text-xs font-bold text-amber-900 shadow-sm">

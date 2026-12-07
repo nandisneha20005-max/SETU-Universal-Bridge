@@ -5,9 +5,9 @@ import {
   Noto_Sans_Devanagari,
   Plus_Jakarta_Sans,
 } from "next/font/google";
-import { DemoBanner } from "@/components/layout/DemoBanner";
-import { Footer } from "@/components/layout/Footer";
-import { Navbar } from "@/components/layout/Navbar";
+import { DemoBanner } from "@/components/shared/layout/DemoBanner";
+import { Footer } from "@/components/shared/layout/Footer";
+import { Navbar } from "@/components/shared/layout/Navbar";
 import { LanguageProvider } from "@/components/shared/LanguageProvider";
 import { PwaServiceWorkerRegistration } from "@/components/pwa/PwaServiceWorkerRegistration";
 import "./globals.css";

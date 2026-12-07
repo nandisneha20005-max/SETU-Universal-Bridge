@@ -283,14 +283,23 @@ export function EmergencyBridgeClient() {
     activeSample?.uncertaintyNotes.map((note) => pick(note)) ?? [];
 
   return (
-    <div className="mx-auto max-w-7xl space-y-8 px-4 py-8 sm:px-6 sm:py-10">
-      <ModuleHeader
-        title={t.emergency.title}
-        subtitle={t.emergency.subtitle}
-        icon={ShieldAlert}
-        accentClass="bg-emergency-gradient text-white"
-        gradientClass="from-rose-50 via-orange-50 to-red-50"
+    <div className="relative min-h-[calc(100vh-8rem)] overflow-hidden">
+      <div
+        aria-hidden="true"
+        className="pointer-events-none absolute -left-24 top-0 h-96 w-96 rounded-full bg-rose-300/25 blur-3xl"
       />
+      <div
+        aria-hidden="true"
+        className="pointer-events-none absolute -right-24 top-32 h-96 w-96 rounded-full bg-orange-300/25 blur-3xl"
+      />
+      <div className="relative mx-auto max-w-7xl space-y-7 px-4 py-8 sm:px-6 sm:py-10">
+        <ModuleHeader
+          title={t.emergency.title}
+          subtitle={t.emergency.subtitle}
+          icon={ShieldAlert}
+          accentClass=""
+          gradientClass="from-red-600 via-rose-500 to-orange-500"
+        />
 
       <SafetyDisclaimer
         title={t.emergency.disclaimerTitle}
@@ -640,6 +649,7 @@ export function EmergencyBridgeClient() {
           )}
         </section>
       </div>
+    </div>
     </div>
   );
 }

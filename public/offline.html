@@ -3,43 +3,184 @@
   <head>
     <meta charset="utf-8">
     <meta name="viewport" content="width=device-width, initial-scale=1">
-    <meta name="theme-color" content="#0f766e">
+    <meta name="theme-color" content="#2563eb">
     <title>SETU — Offline Emergency Guidance</title>
     <style>
-      :root { color-scheme: light; font-family: system-ui, sans-serif; background: #f8fafc; color: #172033; }
-      body { margin: 0; min-height: 100vh; display: grid; place-items: center; padding: 1rem; box-sizing: border-box; }
-      main { box-sizing: border-box; width: min(100%, 42rem); padding: clamp(1.25rem, 5vw, 2rem); background: white; border: 2px solid #fda4af; border-radius: 1.25rem; box-shadow: 0 10px 30px #17203318; }
-      h1 { margin-top: 0; color: #9f1239; font-size: clamp(1.5rem, 5vw, 2rem); }
-      p { line-height: 1.6; }
-      .notice { padding: .8rem 1rem; border-left: 4px solid #be123c; background: #fff1f2; font-weight: 650; }
+      :root {
+        color-scheme: light;
+        font-family: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+        color: #0f172a;
+      }
+      * { box-sizing: border-box; }
+      body {
+        margin: 0;
+        min-height: 100vh;
+        display: grid;
+        place-items: center;
+        padding: 1.25rem;
+        background:
+          radial-gradient(circle at 15% 15%, rgba(56, 189, 248, 0.25), transparent 40%),
+          radial-gradient(circle at 85% 20%, rgba(124, 58, 237, 0.14), transparent 40%),
+          linear-gradient(180deg, #e0f2fe 0%, #f8fafc 55%, #f0f9ff 100%);
+      }
+      main {
+        width: min(100%, 44rem);
+        overflow: hidden;
+        background: rgba(255, 255, 255, 0.92);
+        backdrop-filter: blur(16px);
+        -webkit-backdrop-filter: blur(16px);
+        border: 1px solid rgba(255, 255, 255, 0.95);
+        border-radius: 1.5rem;
+        box-shadow: 0 18px 45px rgba(30, 41, 59, 0.12), 0 4px 12px rgba(37, 99, 235, 0.08);
+      }
+      .brand-bar {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        gap: 0.75rem;
+        padding: 1rem clamp(1.25rem, 4vw, 2rem);
+        border-bottom: 1px solid #e0f2fe;
+        background: linear-gradient(90deg, rgba(240, 249, 255, 0.95), rgba(255, 255, 255, 0.9), rgba(238, 242, 255, 0.95));
+      }
+      .brand {
+        display: flex;
+        align-items: center;
+        gap: 0.75rem;
+      }
+      .logo-badge {
+        display: grid;
+        place-items: center;
+        width: 2.75rem;
+        height: 2.75rem;
+        border-radius: 0.875rem;
+        background: linear-gradient(135deg, #e0f2fe, #ffffff, #dbeafe);
+        border: 1px solid #bae6fd;
+        box-shadow: 0 2px 8px rgba(37, 99, 235, 0.12);
+      }
+      .brand-title {
+        font-size: 1.125rem;
+        font-weight: 800;
+        letter-spacing: -0.02em;
+        color: #0f172a;
+        line-height: 1.1;
+      }
+      .brand-sub {
+        font-size: 0.7rem;
+        font-weight: 600;
+        color: #475569;
+      }
+      .offline-pill {
+        display: inline-flex;
+        align-items: center;
+        gap: 0.4rem;
+        padding: 0.35rem 0.75rem;
+        border-radius: 9999px;
+        background: linear-gradient(90deg, #dc2626, #f43f5e, #f97316);
+        color: #ffffff;
+        font-size: 0.72rem;
+        font-weight: 800;
+        letter-spacing: 0.04em;
+        text-transform: uppercase;
+      }
+      .content {
+        padding: clamp(1.25rem, 4vw, 2rem);
+      }
+      h1 {
+        margin: 0 0 1rem;
+        font-size: clamp(1.45rem, 4.5vw, 1.95rem);
+        font-weight: 800;
+        letter-spacing: -0.02em;
+        background: linear-gradient(90deg, #dc2626, #e11d48, #ea580c);
+        -webkit-background-clip: text;
+        background-clip: text;
+        color: transparent;
+      }
+      p {
+        margin: 0.75rem 0;
+        line-height: 1.65;
+        color: #334155;
+        font-size: 0.96rem;
+      }
+      .notice {
+        margin: 0 0 1rem;
+        padding: 0.9rem 1.1rem;
+        border-radius: 1rem;
+        border: 1px solid #fecdd3;
+        border-left: 4px solid #e11d48;
+        background: linear-gradient(90deg, #fff1f2, #fff7ed);
+        color: #881337;
+        font-weight: 700;
+      }
       section[hidden] { display: none; }
-      footer { margin-top: 1.5rem; border-top: 1px solid #e2e8f0; padding-top: 1rem; font-size: .9rem; color: #475569; }
+      footer {
+        display: flex;
+        flex-wrap: wrap;
+        align-items: center;
+        justify-content: space-between;
+        gap: 0.5rem;
+        padding: 0.95rem clamp(1.25rem, 4vw, 2rem);
+        background: linear-gradient(90deg, #2563eb, #4f46e5, #7c3aed);
+        color: #ffffff;
+        font-size: 0.85rem;
+        font-weight: 700;
+      }
+      .langs {
+        font-size: 0.8rem;
+        color: #e0f2fe;
+        font-weight: 600;
+      }
     </style>
   </head>
   <body>
     <main>
-      <section lang="en" data-language="en">
-        <h1>SETU Emergency — Offline</h1>
-        <p class="notice">If someone is in immediate danger, contact your local emergency service now. Do not wait for SETU.</p>
-        <p>This is a static offline fallback, not live AI analysis. Gemini and other live services are unavailable offline.</p>
-        <p>SETU cannot place a call. Whether a phone call can be completed depends on your phone service and network.</p>
-        <p>If the Emergency page was cached earlier, its sample guidance may be available. Those samples are fictional and are not verified emergency instructions.</p>
-      </section>
-      <section lang="bn" data-language="bn" hidden>
-        <h1>SETU জরুরি সহায়তা — অফলাইন</h1>
-        <p class="notice">কেউ তাৎক্ষণিক বিপদে থাকলে এখনই স্থানীয় জরুরি সেবায় যোগাযোগ করুন। SETU-এর জন্য অপেক্ষা করবেন না।</p>
-        <p>এটি স্থির অফলাইন বিকল্প, লাইভ AI বিশ্লেষণ নয়। অফলাইনে Gemini ও অন্যান্য লাইভ সেবা পাওয়া যায় না।</p>
-        <p>SETU কল করতে পারে না। ফোন কল করা যাবে কি না তা আপনার ফোন-সেবা ও নেটওয়ার্কের ওপর নির্ভর করে।</p>
-        <p>জরুরি পৃষ্ঠাটি আগে ক্যাশ করা থাকলে তার নমুনা নির্দেশনা পাওয়া যেতে পারে। নমুনাগুলো কাল্পনিক, যাচাইকৃত জরুরি নির্দেশনা নয়।</p>
-      </section>
-      <section lang="hi" data-language="hi" hidden>
-        <h1>SETU आपातकालीन सहायता — ऑफलाइन</h1>
-        <p class="notice">यदि कोई तत्काल खतरे में है, तो अभी अपनी स्थानीय आपातकालीन सेवा से संपर्क करें। SETU की प्रतीक्षा न करें।</p>
-        <p>यह स्थिर ऑफलाइन विकल्प है, लाइव AI विश्लेषण नहीं। ऑफलाइन Gemini और अन्य लाइव सेवाएँ उपलब्ध नहीं हैं।</p>
-        <p>SETU कॉल नहीं कर सकता। फ़ोन कॉल हो पाएगी या नहीं, यह आपकी फ़ोन सेवा और नेटवर्क पर निर्भर करता है।</p>
-        <p>यदि आपातकालीन पृष्ठ पहले कैश किया गया था, तो उसके नमूना निर्देश उपलब्ध हो सकते हैं। वे काल्पनिक हैं, सत्यापित आपातकालीन निर्देश नहीं।</p>
-      </section>
-      <footer>SETU — Universal Bridge</footer>
+      <div class="brand-bar">
+        <div class="brand">
+          <div class="logo-badge" aria-hidden="true">
+            <svg viewBox="0 0 48 48" width="32" height="32">
+              <circle cx="24" cy="18" r="10" fill="#fbbf24" opacity="0.9" />
+              <path d="M4 31 Q24 17 44 31" fill="none" stroke="#2563eb" stroke-width="3.2" stroke-linecap="round" />
+              <line x1="15" y1="14" x2="15" y2="34" stroke="#1d4ed8" stroke-width="3" stroke-linecap="round" />
+              <line x1="33" y1="14" x2="33" y2="34" stroke="#1d4ed8" stroke-width="3" stroke-linecap="round" />
+              <path d="M6 34 H42" stroke="#0f172a" stroke-width="2.4" stroke-linecap="round" opacity="0.7" />
+              <path d="M7 39 Q16 36 24 39 T41 39" fill="none" stroke="#0ea5e9" stroke-width="2.2" stroke-linecap="round" />
+            </svg>
+          </div>
+          <div>
+            <div class="brand-title">SETU</div>
+            <div class="brand-sub">Universal Bridge</div>
+          </div>
+        </div>
+        <span class="offline-pill">Offline</span>
+      </div>
+
+      <div class="content">
+        <section lang="en" data-language="en">
+          <h1>SETU Emergency — Offline</h1>
+          <p class="notice">If someone is in immediate danger, contact your local emergency service now. Do not wait for SETU.</p>
+          <p>This is a static offline fallback, not live AI analysis. Gemini and other live services are unavailable offline.</p>
+          <p>SETU cannot place a call. Whether a phone call can be completed depends on your phone service and network.</p>
+          <p>If the Emergency page was cached earlier, its sample guidance may be available. Those samples are fictional and are not verified emergency instructions.</p>
+        </section>
+        <section lang="bn" data-language="bn" hidden>
+          <h1>SETU জরুরি সহায়তা — অফলাইন</h1>
+          <p class="notice">কেউ তাৎক্ষণিক বিপদে থাকলে এখনই স্থানীয় জরুরি সেবায় যোগাযোগ করুন। SETU-এর জন্য অপেক্ষা করবেন না।</p>
+          <p>এটি স্থির অফলাইন বিকল্প, লাইভ AI বিশ্লেষণ নয়। অফলাইনে Gemini ও অন্যান্য লাইভ সেবা পাওয়া যায় না।</p>
+          <p>SETU কল করতে পারে না। ফোন কল করা যাবে কি না তা আপনার ফোন-সেবা ও নেটওয়ার্কের ওপর নির্ভর করে।</p>
+          <p>জরুরি পৃষ্ঠাটি আগে ক্যাশ করা থাকলে তার নমুনা নির্দেশনা পাওয়া যেতে পারে। নমুনাগুলো কাল্পনিক, যাচাইকৃত জরুরি নির্দেশনা নয়।</p>
+        </section>
+        <section lang="hi" data-language="hi" hidden>
+          <h1>SETU आपातकालीन सहायता — ऑफलाइन</h1>
+          <p class="notice">यदि कोई तत्काल खतरे में है, तो अभी अपनी स्थानीय आपातकालीन सेवा से संपर्क करें। SETU की प्रतीक्षा न करें।</p>
+          <p>यह स्थिर ऑफलाइन विकल्प है, लाइव AI विश्लेषण नहीं। ऑफलाइन Gemini और अन्य लाइव सेवाएँ उपलब्ध नहीं हैं।</p>
+          <p>SETU कॉल नहीं कर सकता। फ़ोन कॉल हो पाएगी या नहीं, यह आपकी फ़ोन सेवा और नेटवर्क पर निर्भर करता है।</p>
+          <p>यदि आपातकालीन पृष्ठ पहले कैश किया गया था, तो उसके नमूना निर्देश उपलब्ध हो सकते हैं। वे काल्पनिक हैं, सत्यापित आपातकालीन निर्देश नहीं।</p>
+        </section>
+      </div>
+
+      <footer>
+        <span>SETU — Universal Bridge</span>
+        <span class="langs">English | বাংলা | हिन्दी</span>
+      </footer>
     </main>
     <script>
       let language = "en";

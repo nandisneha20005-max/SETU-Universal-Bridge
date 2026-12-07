@@ -534,14 +534,23 @@ export function MedicalBridgeClient() {
   );
 
   return (
-    <div className="mx-auto max-w-7xl space-y-8 px-4 py-8 sm:px-6 sm:py-10">
-      <ModuleHeader
-        title={t.medical.title}
-        subtitle={t.medical.subtitle}
-        icon={Stethoscope}
-        accentClass="bg-medical-gradient text-white"
-        gradientClass="from-blue-50 via-cyan-50 to-blue-100/50"
+    <div className="relative min-h-[calc(100vh-8rem)] overflow-hidden">
+      <div
+        aria-hidden="true"
+        className="pointer-events-none absolute -left-24 top-0 h-96 w-96 rounded-full bg-blue-300/25 blur-3xl"
       />
+      <div
+        aria-hidden="true"
+        className="pointer-events-none absolute -right-24 top-32 h-96 w-96 rounded-full bg-cyan-300/25 blur-3xl"
+      />
+      <div className="relative mx-auto max-w-7xl space-y-7 px-4 py-8 sm:px-6 sm:py-10">
+        <ModuleHeader
+          title={t.medical.title}
+          subtitle={t.medical.subtitle}
+          icon={Stethoscope}
+          accentClass=""
+          gradientClass="from-blue-600 via-blue-500 to-cyan-500"
+        />
 
       <SafetyDisclaimer
         title={t.medical.disclaimerTitle}
@@ -1009,6 +1018,7 @@ export function MedicalBridgeClient() {
         </section>
       </div>
       <MedicineReminderManager />
+    </div>
     </div>
   );
 }

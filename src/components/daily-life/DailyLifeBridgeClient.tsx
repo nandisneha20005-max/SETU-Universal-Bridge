@@ -736,14 +736,23 @@ export function DailyLifeBridgeClient() {
   const statusIsError = status?.kind === "error";
 
   return (
-    <div className="mx-auto max-w-7xl space-y-8 px-4 py-8 sm:px-6 sm:py-10">
-      <ModuleHeader
-        title={t.dailyLife.title}
-        subtitle={t.dailyLife.subtitle}
-        icon={CloudSun}
-        accentClass="bg-daily-gradient text-white"
-        gradientClass="from-emerald-50 via-teal-50 to-green-50"
+    <div className="relative min-h-[calc(100vh-8rem)] overflow-hidden">
+      <div
+        aria-hidden="true"
+        className="pointer-events-none absolute -left-24 top-0 h-96 w-96 rounded-full bg-emerald-300/25 blur-3xl"
       />
+      <div
+        aria-hidden="true"
+        className="pointer-events-none absolute -right-24 top-32 h-96 w-96 rounded-full bg-teal-300/25 blur-3xl"
+      />
+      <div className="relative mx-auto max-w-7xl space-y-7 px-4 py-8 sm:px-6 sm:py-10">
+        <ModuleHeader
+          title={t.dailyLife.title}
+          subtitle={t.dailyLife.subtitle}
+          icon={CloudSun}
+          accentClass=""
+          gradientClass="from-emerald-600 via-green-500 to-teal-500"
+        />
 
       <SafetyDisclaimer
         title={t.dailyLife.disclaimerTitle}
@@ -1411,6 +1420,7 @@ export function DailyLifeBridgeClient() {
           )}
         </section>
       </div>
+    </div>
     </div>
   );
 }
